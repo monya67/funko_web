@@ -2732,6 +2732,23 @@ async def warn_mail_failure(to_addr, error):
     await notify_admins(f"⚠️ Письмо клиенту ({to_addr}) не ушло: {str(error)[:200] or type(error).__name__}. Проверьте настройки почты.")
 
 
+# a short outage of the mail service (timeouts at night) must not lose a client's e-mail: two more tries, then a warning
+MAIL_RETRY_DELAYS = (30, 120)
+
+
+async def smtp_send_with_retries(to_addr, subject, html, text):
+    """Sends the e-mail, trying again after 30 s and 2 min; raises the last error when every try failed."""
+    for delay in (*MAIL_RETRY_DELAYS, None):
+        try:
+            await asyncio.to_thread(_smtp_send, to_addr, subject, html, text)
+            return
+        except Exception as e:
+            if delay is None:
+                raise
+            print(f"e-mail to {to_addr} failed ({e!r}), next try in {delay} s")
+            await asyncio.sleep(delay)
+
+
 async def send_client_email(to_addr, subject, html, text):
     """Best effort: a failed e-mail is logged and never breaks the order flow."""
     if not (SMTP_USER and SMTP_PASSWORD):
@@ -2740,7 +2757,7 @@ async def send_client_email(to_addr, subject, html, text):
     if not to_addr or not valid_email(to_addr):
         return False
     try:
-        await asyncio.to_thread(_smtp_send, to_addr, subject, html, text)
+        await smtp_send_with_retries(to_addr, subject, html, text)
         return True
     except Exception as e:
         print(f"client e-mail failed: {e!r}")
@@ -2757,7 +2774,7 @@ async def send_order_email(to_addr, order, note="", login=None):
         return False
     try:
         subject, html, text = order_email(order, note, login)
-        await asyncio.to_thread(_smtp_send, to_addr, subject, html, text)
+        await smtp_send_with_retries(to_addr, subject, html, text)
         return True
     except Exception as e:
         print(f"order e-mail to client failed: {e!r}")

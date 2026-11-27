@@ -572,10 +572,30 @@ def test_a_failed_order_email_warns_the_admins_once_and_never_raises(monkeypatch
     monkeypatch.setattr(main, "SMTP_USER", "u")
     monkeypatch.setattr(main, "SMTP_PASSWORD", "p")
     monkeypatch.setitem(main.MAIL_WARNED, "at", 0.0)
+    monkeypatch.setattr(main, "MAIL_RETRY_DELAYS", (0, 0))
     order = {"id": 1, "items": "Vox", "total_price": 10, "paid_amount": 5, "customer_name": "A", "customer_phone": "1", "photo_id": ""}
     assert asyncio.run(main.send_order_email("a@b.ru", order)) is False
     assert asyncio.run(main.send_order_email("a@b.ru", order)) is False
     assert len(sent) == 1 and "Network is unreachable" in sent[0]
+
+
+def test_an_email_that_fails_once_goes_on_the_next_try(monkeypatch):
+    import asyncio
+    calls = []
+    def flaky(*a):
+        calls.append(1)
+        if len(calls) == 1:
+            raise TimeoutError("The read operation timed out")
+    warned = []
+    async def fake_notify(text):
+        warned.append(text)
+    monkeypatch.setattr(main, "notify_admins", fake_notify)
+    monkeypatch.setattr(main, "_smtp_send", flaky)
+    monkeypatch.setattr(main, "SMTP_USER", "u")
+    monkeypatch.setattr(main, "SMTP_PASSWORD", "p")
+    monkeypatch.setattr(main, "MAIL_RETRY_DELAYS", (0, 0))
+    assert asyncio.run(main.send_client_email("a@b.ru", "s", "<p>h</p>", "t")) is True
+    assert len(calls) == 2 and warned == []
 
 
 def test_phone_must_look_like_a_real_number():
