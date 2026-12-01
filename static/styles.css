@@ -4781,3 +4781,35 @@ tbody tr:hover td:first-child { box-shadow: inset 3px 0 0 var(--primary); }
 .pp-rules li { margin: 3px 0; }
 .prepay-rule-note { grid-column: 1 / -1; margin: 0; font-size: 0.82rem; color: var(--pre); }
 .prepay-option-card.rule-off { display: none; }
+
+/* ===== Logo font: Unbounded, in two lines ===== */
+:root { --font-logo: 'Unbounded', 'Arial Black', sans-serif; }
+.site-logo, .site-logo.active, .site-logo:hover { position: relative; display: inline-block; font-family: var(--font-logo); font-size: 17px; line-height: 0.95; letter-spacing: -0.4px; text-transform: uppercase; }
+.site-logo, .site-logo * { font-weight: 900 !important; }
+@media (max-width: 479px) { .site-logo, .site-logo.active, .site-logo:hover { font-size: 16px; } }
+.footer-logo { font-family: var(--font-logo); font-weight: 900; font-size: clamp(26px, 3vw, 40px); letter-spacing: -0.8px; }
+.footer-logo span { font-weight: 900; }
+
+/* ===== New Year 2027 decoration: remove this block and the .ny-* markup after the holidays ===== */
+.ny-hat { position: absolute; left: -11px; top: -13px; width: 26px; height: 22px; transform: rotate(-22deg); pointer-events: none; }
+.ny-garland { position: absolute; left: 0; right: 0; top: 100%; height: 24px; pointer-events: none; }
+.ny-garland svg { position: absolute; left: 0; top: 0; width: 100%; height: 16px; overflow: visible; }
+.ny-garland i { position: absolute; top: 5px; width: 8px; height: 12px; margin-left: -4px; border-radius: 4px 4px 6px 6px; background: var(--c); border: 1px solid rgba(17, 17, 17, 0.25); box-shadow: 0 0 10px 2px var(--c); animation: ny-blink 2.6s ease-in-out infinite; }
+.site-header:has(.site-nav.open) .ny-garland { display: none; }
+@keyframes ny-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+.ny-snow { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.ny-snow i { position: absolute; top: -24px; font-style: normal; line-height: 1; color: #B9C4D0; text-shadow: 0 0 1px rgba(17, 17, 17, 0.25); animation: ny-fall linear infinite; }
+@keyframes ny-fall { to { transform: translate3d(30px, 110vh, 0) rotate(220deg); } }
+.hero-title { position: relative; }
+.hero-title::before { content: ""; position: absolute; left: -0.03em; top: -0.12em; width: 2.35em; height: 0.19em; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 330 26' preserveAspectRatio='none'%3E%3Cpath d='M4 24 C10 8 40 6 60 12 S110 2 140 10 S200 4 230 12 S290 2 322 14 L326 24 Z' fill='%23fff' stroke='rgba(17,17,17,.1)'/%3E%3C/svg%3E") no-repeat 0 0 / 100% 100%; pointer-events: none; }
+.ny-snowcap { fill: #FFFFFF; }
+.ny-bauble { position: absolute; z-index: 3; width: var(--s); height: calc(var(--s) + 8px); transform-origin: 50% calc(-1 * var(--len)); animation: ny-swing var(--d) ease-in-out infinite; pointer-events: none; }
+.ny-bauble::before { content: ""; position: absolute; left: 50%; bottom: 100%; width: 1px; height: var(--len); background: #2A2622; box-shadow: 0 var(--len) 0 0 transparent; }
+.ny-bauble::after { content: ""; position: absolute; left: 0; top: 8px; width: var(--s); height: var(--s); border-radius: 50%; background: radial-gradient(circle at 32% 28%, #fff 0 5%, var(--l) 14%, var(--m) 48%, var(--k) 100%); box-shadow: 0 10px 18px rgba(17, 17, 17, 0.3); }
+.ny-bauble { background: linear-gradient(90deg, #8C7A4E, #E9D9A6, #8C7A4E) no-repeat 50% 0 / 30% 9px; }
+.ny-bauble-1 { --s: clamp(36px, 9%, 58px); --len: 90px; --d: 4.5s; --l: #FF6A70; --m: #E50914; --k: #6E0308; left: -2%; top: 14%; }
+.ny-bauble-2 { --s: clamp(24px, 5.5%, 34px); --len: 40px; --d: 3.8s; --l: #8A8A8A; --m: #2B2B2B; --k: #000; left: 41%; top: -1%; }
+.ny-bauble-3 { --s: clamp(30px, 7.5%, 46px); --len: 60px; --d: 5.5s; --l: #FFE7A6; --m: #F5C451; --k: #8A5A00; left: 87%; top: 8%; }
+@keyframes ny-swing { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+@media (max-width: 599px) { .ny-bauble-3 { display: none; } .ny-snow i:nth-child(n+15) { display: none; } }
+@media (prefers-reduced-motion: reduce) { .ny-snow { display: none; } .ny-garland i, .ny-bauble { animation: none; } }

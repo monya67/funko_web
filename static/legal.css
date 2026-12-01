@@ -4,7 +4,7 @@ body { margin: 0; background: var(--paper) url('/static/images/grain.svg') repea
 a { color: var(--ink); } a:hover { color: var(--pre); }
 .site-header { position: sticky; top: 0; z-index: 10; background: var(--paper); border-bottom: 1px solid rgba(var(--ink-rgb), 0.14); }
 .site-header-inner { max-width: 1360px; margin: 0 auto; padding: 10px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; }
-.site-logo { font-family: var(--font-display); font-size: 28px; line-height: 1; letter-spacing: 0.5px; color: var(--ink); text-decoration: none; }
+.site-logo { font-family: 'Unbounded', 'Arial Black', sans-serif; font-weight: 900; font-size: 17px; line-height: 0.95; letter-spacing: -0.4px; color: var(--ink); text-decoration: none; }
 .site-logo span { color: var(--primary); }
 .site-nav { display: flex; flex-wrap: wrap; gap: 0 22px; margin-left: auto; }
 .site-nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: 12px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; text-decoration: none; }

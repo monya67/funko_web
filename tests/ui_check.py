@@ -453,8 +453,9 @@ def no_overflow_without_webfonts(page):
 
 @check("header_no_wrap", role="admin", widths=(1024, 1280, 1440))
 def header_no_wrap(page):
-    # Each header item must stay on one line; the admin-only search eats width the guest header doesn't need.
-    return page.evaluate("""() => [...document.querySelectorAll('.site-logo, #site-nav .site-nav-link')]
+    # Each nav item must stay on one line; the admin-only search eats width the guest header doesn't need.
+    # The logo is FUNKO / STOP in two lines on purpose, so it is not checked here.
+    return page.evaluate("""() => [...document.querySelectorAll('#site-nav .site-nav-link')]
         .filter(e => e.getBoundingClientRect().width > 0)
         .map(e => { const r = document.createRange(); r.selectNodeContents(e);
                     const tops = [...r.getClientRects()].map(b => b.top).sort((a, b) => a - b);
@@ -620,17 +621,10 @@ def soft_corners(page):
     return errors
 
 
-@check("home_marquee", widths=(390, 1440))
-def home_marquee(page):
-    errors = []
-    if not visible(page, ".marquee"):
-        return ["no ticker strip on home"]
-    name = page.evaluate("() => getComputedStyle(document.querySelector('.marquee-track')).animationName")
-    if name == "none":
-        errors.append("ticker is not animated")
-    if page.evaluate(OVERFLOW_JS) > 1:
-        errors.append("ticker widens the page")
-    return errors
+@check("home_no_marquee", widths=(390, 1440))
+def home_no_marquee(page):
+    # the owner removed the running ticker strip under the hero
+    return ["ticker strip is back on home"] if visible(page, ".marquee") else []
 
 
 @check("motion_extras", widths=(1440,))
@@ -1089,8 +1083,8 @@ def logo_stable(page):
     errors = []
     for part in ("a", "s"):
         w, syn, smooth = info[part]
-        if w != "400":
-            errors.append(f"logo {part} font-weight {w}, Anton only exists in 400 (anything else risks a fake bold)")
+        if w != "900":
+            errors.append(f"logo {part} font-weight {w}, the logo loads Unbounded only in 900 (anything else risks a fake weight)")
         if "weight" in syn:
             errors.append(f"logo {part} may synthesize bold ({syn})")
         if smooth != "antialiased":
