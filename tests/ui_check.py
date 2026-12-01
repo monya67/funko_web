@@ -453,9 +453,8 @@ def no_overflow_without_webfonts(page):
 
 @check("header_no_wrap", role="admin", widths=(1024, 1280, 1440))
 def header_no_wrap(page):
-    # Each nav item must stay on one line; the admin-only search eats width the guest header doesn't need.
-    # The logo is FUNKO / STOP in two lines on purpose, so it is not checked here.
-    return page.evaluate("""() => [...document.querySelectorAll('#site-nav .site-nav-link')]
+    # Each header item must stay on one line; the admin-only search eats width the guest header doesn't need.
+    return page.evaluate("""() => [...document.querySelectorAll('.site-logo, #site-nav .site-nav-link')]
         .filter(e => e.getBoundingClientRect().width > 0)
         .map(e => { const r = document.createRange(); r.selectNodeContents(e);
                     const tops = [...r.getClientRects()].map(b => b.top).sort((a, b) => a - b);
@@ -1083,8 +1082,8 @@ def logo_stable(page):
     errors = []
     for part in ("a", "s"):
         w, syn, smooth = info[part]
-        if w != "900":
-            errors.append(f"logo {part} font-weight {w}, the logo loads Unbounded only in 900 (anything else risks a fake weight)")
+        if w != "400":
+            errors.append(f"logo {part} font-weight {w}, Anton only exists in 400 (anything else risks a fake bold)")
         if "weight" in syn:
             errors.append(f"logo {part} may synthesize bold ({syn})")
         if smooth != "antialiased":

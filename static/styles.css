@@ -4782,15 +4782,8 @@ tbody tr:hover td:first-child { box-shadow: inset 3px 0 0 var(--primary); }
 .prepay-rule-note { grid-column: 1 / -1; margin: 0; font-size: 0.82rem; color: var(--pre); }
 .prepay-option-card.rule-off { display: none; }
 
-/* ===== Logo font: Unbounded, in two lines ===== */
-:root { --font-logo: 'Unbounded', 'Arial Black', sans-serif; }
-.site-logo, .site-logo.active, .site-logo:hover { position: relative; display: inline-block; font-family: var(--font-logo); font-size: 17px; line-height: 0.95; letter-spacing: -0.4px; text-transform: uppercase; }
-.site-logo, .site-logo * { font-weight: 900 !important; }
 /* the old mobile .nav-item rule stretches the logo over the header; keep it the width of its text so the hat sits on it */
-.site-logo.nav-item { flex: none; text-align: left; }
-@media (max-width: 479px) { .site-logo, .site-logo.active, .site-logo:hover { font-size: 16px; } }
-.footer-logo { font-family: var(--font-logo); font-weight: 900; font-size: clamp(26px, 3vw, 40px); letter-spacing: -0.8px; }
-.footer-logo span { font-weight: 900; }
+.site-logo.nav-item { position: relative; flex: none; text-align: left; }
 
 /* ===== New Year 2027 decoration: remove this block and the .ny-* markup after the holidays ===== */
 .ny-hat { position: absolute; left: -11px; top: -13px; width: 26px; height: 22px; transform: rotate(-22deg); pointer-events: none; }
