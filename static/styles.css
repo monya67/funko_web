@@ -4786,6 +4786,8 @@ tbody tr:hover td:first-child { box-shadow: inset 3px 0 0 var(--primary); }
 :root { --font-logo: 'Unbounded', 'Arial Black', sans-serif; }
 .site-logo, .site-logo.active, .site-logo:hover { position: relative; display: inline-block; font-family: var(--font-logo); font-size: 17px; line-height: 0.95; letter-spacing: -0.4px; text-transform: uppercase; }
 .site-logo, .site-logo * { font-weight: 900 !important; }
+/* the old mobile .nav-item rule stretches the logo over the header; keep it the width of its text so the hat sits on it */
+.site-logo.nav-item { flex: none; text-align: left; }
 @media (max-width: 479px) { .site-logo, .site-logo.active, .site-logo:hover { font-size: 16px; } }
 .footer-logo { font-family: var(--font-logo); font-weight: 900; font-size: clamp(26px, 3vw, 40px); letter-spacing: -0.8px; }
 .footer-logo span { font-weight: 900; }
@@ -4810,6 +4812,10 @@ tbody tr:hover td:first-child { box-shadow: inset 3px 0 0 var(--primary); }
 .ny-bauble-1 { --s: clamp(36px, 9%, 58px); --len: 90px; --d: 4.5s; --l: #FF6A70; --m: #E50914; --k: #6E0308; left: -2%; top: 14%; }
 .ny-bauble-2 { --s: clamp(24px, 5.5%, 34px); --len: 40px; --d: 3.8s; --l: #8A8A8A; --m: #2B2B2B; --k: #000; left: 41%; top: -1%; }
 .ny-bauble-3 { --s: clamp(30px, 7.5%, 46px); --len: 60px; --d: 5.5s; --l: #FFE7A6; --m: #F5C451; --k: #8A5A00; left: 87%; top: 8%; }
+/* dark theme: the wire and threads follow the ink colour; admins get room under the garland */
+.ny-garland path { stroke: rgba(var(--ink-rgb), 0.55); }
+.ny-bauble::before { background: rgba(var(--ink-rgb), 0.55); }
+.admin-subnav .admin-subnav-inner { padding-top: 14px; }
 @keyframes ny-swing { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
 @media (max-width: 599px) { .ny-bauble-3 { display: none; } .ny-snow i:nth-child(n+15) { display: none; } }
 @media (prefers-reduced-motion: reduce) { .ny-snow { display: none; } .ny-garland i, .ny-bauble { animation: none; } }
