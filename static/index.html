@@ -65,7 +65,7 @@
     }
     </script>
 
-    <link rel="stylesheet" href="/static/styles.css?v=1799700000003">
+    <link rel="stylesheet" href="/static/styles.css?v=1799700000004">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@700&family=Outfit:wght@300;400;500;600;700;800;900&family=Permanent+Marker&display=swap" rel="stylesheet">
@@ -194,6 +194,7 @@
         }
     </style>
     <script>try{if(localStorage.getItem('funko_theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+    <script>try{if(localStorage.getItem('ny_lights')==='off')document.documentElement.classList.add('ny-off')}catch(e){}</script>
 </head>
 <body>
     <div class="background"></div>
@@ -249,6 +250,7 @@
         </div>
         <!-- New Year 2027 decoration: remove after the holidays -->
         <div class="ny-garland" aria-hidden="true"><svg viewBox="0 0 800 16" preserveAspectRatio="none"><path d="M0 0 Q50 16 100 0 T200 0 T300 0 T400 0 T500 0 T600 0 T700 0 T800 0" fill="none" stroke="#2A2622" stroke-width="1.5" vector-effect="non-scaling-stroke"></path></svg><i style="left:3.125%;--c:#E50914;animation-delay:-0s"></i><i style="left:9.375%;--c:#F5C451;animation-delay:-0.45s"></i><i style="left:15.625%;--c:#FFFFFF;animation-delay:-0.9s"></i><i style="left:21.875%;--c:#2FA35A;animation-delay:-1.35s"></i><i style="left:28.125%;--c:#E50914;animation-delay:-1.8s"></i><i style="left:34.375%;--c:#F5C451;animation-delay:-0s"></i><i style="left:40.625%;--c:#FFFFFF;animation-delay:-0.45s"></i><i style="left:46.875%;--c:#2FA35A;animation-delay:-0.9s"></i><i style="left:53.125%;--c:#E50914;animation-delay:-1.35s"></i><i style="left:59.375%;--c:#F5C451;animation-delay:-1.8s"></i><i style="left:65.625%;--c:#FFFFFF;animation-delay:-0s"></i><i style="left:71.875%;--c:#2FA35A;animation-delay:-0.45s"></i><i style="left:78.125%;--c:#E50914;animation-delay:-0.9s"></i><i style="left:84.375%;--c:#F5C451;animation-delay:-1.35s"></i><i style="left:90.625%;--c:#FFFFFF;animation-delay:-1.8s"></i><i style="left:96.875%;--c:#2FA35A;animation-delay:-0s"></i></div>
+        <button type="button" class="ny-cord" aria-pressed="true" aria-label="Выключить гирлянду" title="Выключить гирлянду"><span></span></button>
     </header>
 
     <nav id="admin-subnav" class="admin-subnav admin-only hidden" aria-label="Разделы администратора">
@@ -299,7 +301,7 @@
                             <img class="hero-fig hero-fig-2" src="/static/images/hero/doom-box.webp" alt="" width="800" height="800" decoding="async">
                             <img class="hero-fig hero-fig-3" src="/static/images/hero/coraline-box.webp" alt="" width="800" height="800" decoding="async">
                             <span class="hero-scribble">Collect<br>trade<br>repeat</span>
-                            <span class="ny-bauble ny-bauble-1"></span><span class="ny-bauble ny-bauble-2"></span><span class="ny-bauble ny-bauble-3"></span>
+                            <span class="ny-bauble ny-bauble-1"><b></b></span><span class="ny-bauble ny-bauble-2"><b></b></span><span class="ny-bauble ny-bauble-3"><b></b></span>
                             <span class="hero-callout hero-callout-1">Dexter</span>
                             <span class="hero-callout hero-callout-2">Doctor Doom</span>
                             <span class="hero-callout hero-callout-3">Coraline</span>
@@ -2359,6 +2361,9 @@
     <script src="/static/app.js?v=1799600000000"></script>
     <!-- New Year 2027 decoration: remove after the holidays -->
     <div class="ny-snow" aria-hidden="true"></div>
-    <script>(function(){var b=document.querySelector('.ny-snow');if(!b)return;var h='';for(var i=0;i<26;i++){h+='<i style="left:'+((i*29)%100)+'%;font-size:'+(10+(i*7)%12)+'px;opacity:'+(.45+(i%4)*.15)+';animation-duration:'+(12+(i*13)%10)+'s;animation-delay:-'+((i*17)%20)+'s">❄</i>'}b.innerHTML=h})();</script>
+    <script>(function(){var b=document.querySelector('.ny-snow');if(!b)return;var h='';for(var i=0;i<26;i++){h+='<i style="left:'+((i*29)%100)+'%;font-size:'+(10+(i*7)%12)+'px;opacity:'+(.45+(i%4)*.15)+';animation-duration:'+(12+(i*13)%10)+'s;animation-delay:-'+((i*17)%20)+'s">❄</i>'}b.innerHTML=h})();
+    (function(){var c=document.querySelector('.ny-cord'),root=document.documentElement;if(!c)return;
+        var sync=function(){var off=root.classList.contains('ny-off'),t=off?'Включить гирлянду':'Выключить гирлянду';c.setAttribute('aria-pressed',String(!off));c.setAttribute('aria-label',t);c.title=t};
+        sync();c.addEventListener('click',function(){var off=root.classList.toggle('ny-off');try{localStorage.setItem('ny_lights',off?'off':'on')}catch(e){}c.classList.remove('pull');void c.offsetWidth;c.classList.add('pull');sync()})})();</script>
 </body>
 </html>

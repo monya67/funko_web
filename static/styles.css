@@ -4798,17 +4798,33 @@ tbody tr:hover td:first-child { box-shadow: inset 3px 0 0 var(--primary); }
 .hero-title { position: relative; }
 .hero-title::before { content: ""; position: absolute; left: -0.03em; top: -0.12em; width: 2.35em; height: 0.19em; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 330 26' preserveAspectRatio='none'%3E%3Cpath d='M4 24 C10 8 40 6 60 12 S110 2 140 10 S200 4 230 12 S290 2 322 14 L326 24 Z' fill='%23fff' stroke='rgba(17,17,17,.1)'/%3E%3C/svg%3E") no-repeat 0 0 / 100% 100%; pointer-events: none; }
 .ny-snowcap { fill: #FFFFFF; }
-.ny-bauble { position: absolute; z-index: 3; width: var(--s); height: calc(var(--s) + 8px); transform-origin: 50% calc(-1 * var(--len)); animation: ny-swing var(--d) ease-in-out infinite; pointer-events: none; }
-.ny-bauble::before { content: ""; position: absolute; left: 50%; bottom: 100%; width: 1px; height: var(--len); background: #2A2622; box-shadow: 0 var(--len) 0 0 transparent; }
+/* baubles hang on long threads from the garland (the sticky header hides where they start); in front of the 3D figures */
+.ny-bauble { --len: 1200px; --a: 0.6deg; position: absolute; z-index: 3; width: var(--s); height: calc(var(--s) + 8px); transform-origin: 50% calc(-1 * var(--len)); animation: ny-swing var(--d) ease-in-out infinite; pointer-events: none; background: linear-gradient(90deg, #8C7A4E, #E9D9A6, #8C7A4E) no-repeat 50% 0 / 30% 9px; }
+.ny-bauble::before { content: ""; position: absolute; left: 50%; bottom: 100%; width: 1px; height: var(--len); background: #2A2622; }
 .ny-bauble::after { content: ""; position: absolute; left: 0; top: 8px; width: var(--s); height: var(--s); border-radius: 50%; background: radial-gradient(circle at 32% 28%, #fff 0 5%, var(--l) 14%, var(--m) 48%, var(--k) 100%); box-shadow: 0 10px 18px rgba(17, 17, 17, 0.3); }
-.ny-bauble { background: linear-gradient(90deg, #8C7A4E, #E9D9A6, #8C7A4E) no-repeat 50% 0 / 30% 9px; }
-.ny-bauble-1 { --s: clamp(36px, 9%, 58px); --len: 90px; --d: 4.5s; --l: #FF6A70; --m: #E50914; --k: #6E0308; left: -2%; top: 14%; }
-.ny-bauble-2 { --s: clamp(24px, 5.5%, 34px); --len: 40px; --d: 3.8s; --l: #8A8A8A; --m: #2B2B2B; --k: #000; left: 41%; top: -1%; }
-.ny-bauble-3 { --s: clamp(30px, 7.5%, 46px); --len: 60px; --d: 5.5s; --l: #FFE7A6; --m: #F5C451; --k: #8A5A00; left: 87%; top: 8%; }
+.ny-bauble b { display: none; }
+.ny-bauble-1 { --s: clamp(36px, 9%, 58px); --d: 4.5s; --l: #FF6A70; --m: #E50914; --k: #6E0308; left: -2%; top: 14%; }
+.ny-bauble-2 { --s: clamp(24px, 5.5%, 34px); --d: 3.8s; --l: #8A8A8A; --m: #2B2B2B; --k: #000; left: 41%; top: -1%; }
+.ny-bauble-3 { --s: clamp(30px, 7.5%, 46px); --d: 5.5s; --l: #FFE7A6; --m: #F5C451; --k: #8A5A00; left: 87%; top: 8%; }
+/* phones: the collage sits under the text, so the threads are short and taped to the paper */
+@media (max-width: 899px) {
+    .ny-bauble { --len: 34px; --a: 6deg; }
+    .ny-bauble b { display: block; position: absolute; left: 50%; top: calc(-1 * var(--len) - 6px); width: 34px; height: 12px; margin-left: -17px; background: var(--tape); box-shadow: 0 1px 2px rgba(17, 17, 17, 0.15); transform: rotate(-6deg); }
+}
+/* pull cord: switches the garland on and off, remembered in the browser */
+.ny-cord { position: absolute; top: 100%; right: max(16px, calc((100% - 1360px) / 2 + 24px)); width: 22px; height: 66px; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; -webkit-tap-highlight-color: transparent; }
+.ny-cord::before { content: ""; position: absolute; left: 50%; top: 0; width: 1.5px; height: 48px; margin-left: -0.75px; background: rgba(var(--ink-rgb), 0.55); }
+.ny-cord span { position: absolute; left: 50%; top: 46px; width: 10px; height: 16px; margin-left: -5px; border-radius: 5px; background: linear-gradient(#E50914, #8E0610); box-shadow: 0 2px 4px rgba(17, 17, 17, 0.3); transition: transform 0.2s ease; }
+.ny-cord:hover span { transform: translateY(3px); }
+.ny-cord:focus-visible span { outline: 2px solid var(--ink); outline-offset: 2px; }
+.ny-cord.pull { animation: ny-pull 0.35s ease; }
+@keyframes ny-pull { 40% { transform: translateY(12px); } }
+.site-header:has(.site-nav.open) .ny-cord { display: none; }
+.ny-off .ny-garland i { background: #9A958E; box-shadow: none; animation: none; opacity: 0.55; }
 /* dark theme: the wire and threads follow the ink colour; admins get room under the garland */
 .ny-garland path { stroke: rgba(var(--ink-rgb), 0.55); }
 .ny-bauble::before { background: rgba(var(--ink-rgb), 0.55); }
 .admin-subnav .admin-subnav-inner { padding-top: 14px; }
-@keyframes ny-swing { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+@keyframes ny-swing { 0%, 100% { transform: translateZ(120px) rotate(calc(-1 * var(--a))); } 50% { transform: translateZ(120px) rotate(var(--a)); } }
 @media (max-width: 599px) { .ny-bauble-3 { display: none; } .ny-snow i:nth-child(n+15) { display: none; } }
-@media (prefers-reduced-motion: reduce) { .ny-snow { display: none; } .ny-garland i, .ny-bauble { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .ny-snow { display: none; } .ny-garland i, .ny-bauble, .ny-cord.pull { animation: none; } .ny-bauble { transform: translateZ(120px); } }
