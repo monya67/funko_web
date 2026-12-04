@@ -4791,6 +4791,8 @@ tbody tr:hover td:first-child { box-shadow: inset 3px 0 0 var(--primary); }
 .ny-garland svg { position: absolute; left: 0; top: 0; width: 100%; height: 16px; overflow: visible; }
 .ny-garland i { position: absolute; top: 5px; width: 8px; height: 12px; margin-left: -4px; border-radius: 4px 4px 6px 6px; background: var(--c); border: 0; box-shadow: 0 0 10px 2px var(--c); animation: ny-blink 2.6s ease-in-out infinite; }
 .site-header:has(.site-nav.open) .ny-garland { display: none; }
+/* the scroll shadow lay under the garland as a grey band; the garland separates the header on its own */
+.site-header.scrolled:has(.ny-garland) { box-shadow: none; }
 /* bulbs only soften, never go dark: at low opacity they read as black blots on the dark theme */
 @keyframes ny-blink { 0%, 100% { opacity: 1; filter: none; } 50% { opacity: 0.8; filter: brightness(0.85); } }
 .ny-snow { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
