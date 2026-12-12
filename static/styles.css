@@ -4793,6 +4793,8 @@ tbody tr:hover td:first-child { box-shadow: inset 3px 0 0 var(--primary); }
 .site-header:has(.site-nav.open) .ny-garland { display: none; }
 /* the scroll shadow lay under the garland as a grey band; the garland separates the header on its own */
 .site-header.scrolled:has(.ny-garland) { box-shadow: none; }
+/* the wire crossed the header's bottom border, which read as a stray full-width line; the garland marks the edge instead */
+.site-header:has(.ny-garland) { border-bottom-color: transparent; }
 /* bulbs only soften, never go dark: at low opacity they read as black blots on the dark theme */
 @keyframes ny-blink { 0%, 100% { opacity: 1; filter: none; } 50% { opacity: 0.8; filter: brightness(0.85); } }
 .ny-snow { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
