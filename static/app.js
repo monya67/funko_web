@@ -443,9 +443,10 @@ function renderClientCabinet(orders) {
     const picked = due.filter(o => cabPick.has(o.id));
     const pickedSum = picked.reduce((sum, o) => sum + restToPay(o), 0);
     const name = window.currentClientFirstName || window.currentClientFullName || '';
-    const archOpen = root.querySelector('.cab-arch')?.open;
+    // the order cards live below the filters, in their own box
+    const list = document.getElementById('client-cabinet-list');
+    const archOpen = list.querySelector('.cab-arch')?.open;
     const linked = !!window.currentClientTgLinked;
-    const filtersOn = document.getElementById('orders-tab')?.classList.contains('show-filters');
 
     root.innerHTML = `
         <div class="cab-top">
@@ -455,7 +456,6 @@ function renderClientCabinet(orders) {
             </div>
             <div class="cab-top-btns">
                 <button type="button" class="cab-tool" data-act="data">Мои данные</button>
-                <button type="button" class="cab-tool${filtersOn ? ' on' : ''}" data-act="filters">Фильтры</button>
             </div>
         </div>
         <div class="cab-sum">
@@ -471,25 +471,23 @@ function renderClientCabinet(orders) {
                 <strong>${picked.length ? `Доплатить ${rub(pickedSum)}` : 'Доплата'}</strong></div>
             <button type="button" class="btn primary cab-paybtn"${picked.length ? '' : ' disabled'}>Оплатить</button>
             <p class="cab-payerr hidden" role="alert"></p>
-        </div>` : ''}
+        </div>` : ''}`;
+    // filters are always shown between the summary and the orders (a client asked, 15.12: the button hid them below the list)
+    list.innerHTML = `
         <div class="cab-grid"></div>
         ${rawArchivedOrders.length ? `<details class="cab-arch"${archOpen ? ' open' : ''}><summary>Выданные заказы (${rawArchivedOrders.length})</summary><div class="cab-grid"></div></details>` : ''}`;
 
-    const grid = root.querySelector('.cab-grid');
+    const grid = list.querySelector('.cab-grid');
     if (orders.length) grid.replaceChildren(...orders.map(o => cabCard(o, false)));
     else grid.innerHTML = rawActiveOrders.length
         ? '<p class="cab-empty">По этим фильтрам заказов нет</p>'
         : '<div class="cab-empty">Активных заказов нет<button type="button" class="btn primary" data-act="catalog">Перейти в каталог</button></div>';
-    const archGrid = root.querySelector('.cab-arch .cab-grid');
+    const archGrid = list.querySelector('.cab-arch .cab-grid');
     if (archGrid) archGrid.replaceChildren(...sortOrders(rawArchivedOrders, { key: 'id', desc: true }).map(o => cabCard(o, true)));
 
     root.querySelector('[data-act="data"]').addEventListener('click', openMyData);
-    root.querySelector('[data-act="filters"]').addEventListener('click', () => {
-        document.getElementById('orders-tab').classList.toggle('show-filters');
-        renderOrders();
-    });
     root.querySelector('[data-act="tg"]')?.addEventListener('click', openTgLink);
-    root.querySelector('[data-act="catalog"]')?.addEventListener('click', () => window.switchTab('catalog'));
+    list.querySelector('[data-act="catalog"]')?.addEventListener('click', () => window.switchTab('catalog'));
     root.querySelector('.cab-paybtn')?.addEventListener('click', async (ev) => {
         const btn = ev.currentTarget;
         const err = root.querySelector('.cab-payerr');
@@ -523,6 +521,7 @@ function handleLogout() {
     rawArchivedOrders = [];
     cabPick.clear();
     document.getElementById('client-cabinet')?.replaceChildren();
+    document.getElementById('client-cabinet-list')?.replaceChildren();
     updateRoleUI('guest');
     window.switchTab('home');
 }
@@ -1179,6 +1178,7 @@ function renderOrders() {
     const role = currentRole;
     document.getElementById('orders-tab')?.classList.toggle('client-view', role === 'client');
     document.getElementById('client-cabinet')?.classList.toggle('hidden', role !== 'client');
+    document.getElementById('client-cabinet-list')?.classList.toggle('hidden', role !== 'client');
 
     let orders = filterActiveOrders();
     if (role === 'client') {

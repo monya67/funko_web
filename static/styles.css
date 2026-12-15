@@ -4663,7 +4663,7 @@ tbody tr:hover td:first-child { box-shadow: inset 3px 0 0 var(--primary); }
 #orders-tab.client-view > .header-flex,
 #orders-tab.client-view .table-container,
 #orders-tab.client-view #orders-pagination,
-#orders-tab.client-view:not(.show-filters) .filters-bar { display: none; }
+#orders-tab.client-view .filters-bar:empty { display: none; }   /* the client sees the filters all the time (15.12) */
 #orders-tab.client-view .filters-bar { margin-bottom: 16px; }
 
 .filter-toggle {

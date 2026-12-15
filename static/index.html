@@ -65,7 +65,7 @@
     }
     </script>
 
-    <link rel="stylesheet" href="/static/styles.css?v=1799700000009">
+    <link rel="stylesheet" href="/static/styles.css?v=1799700000010">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@700&family=Outfit:wght@300;400;500;600;700;800;900&family=Permanent+Marker&display=swap" rel="stylesheet">
@@ -825,6 +825,9 @@
             <span>Время (ЧЧ:ММ)</span>
         </label>
     </div>
+
+                <!-- the client's orders, below the always-shown filters (the cabinet's top part is above them) -->
+                <div id="client-cabinet-list" class="cab hidden"></div>
 
                 <div class="glass-panel table-container">
                     <table id="orders-table">
@@ -2358,7 +2361,7 @@
     </div>
 
     <!-- Cache buster timestamp forces browser to reload fresh JS every time -->
-    <script src="/static/app.js?v=1799600000000"></script>
+    <script src="/static/app.js?v=1799700000010"></script>
     <!-- New Year 2027 decoration: remove after the holidays -->
     <div class="ny-snow" aria-hidden="true"></div>
     <script>(function(){var b=document.querySelector('.ny-snow');if(!b)return;var h='';for(var i=0;i<26;i++){h+='<i style="left:'+((i*29)%100)+'%;font-size:'+(10+(i*7)%12)+'px;opacity:'+(.45+(i%4)*.15)+';animation-duration:'+(12+(i*13)%10)+'s;animation-delay:-'+((i*17)%20)+'s">❄</i>'}b.innerHTML=h})();
