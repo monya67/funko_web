@@ -4826,6 +4826,8 @@ tbody tr:hover td:first-child { box-shadow: inset 3px 0 0 var(--primary); }
 .ny-cord.pull { animation: ny-pull 0.35s ease; }
 @keyframes ny-pull { 40% { transform: translateY(12px); } }
 .site-header:has(.site-nav.open) .ny-cord { display: none; }
+/* the client's cabinet has its buttons (Мои данные, Фильтры) right where the cord hangs: no cord there */
+body:has(#client-cabinet:not(.hidden)) .ny-cord { display: none; }
 .ny-off .ny-garland i { background: #9A958E; box-shadow: none; animation: none; opacity: 0.55; }
 /* dark theme: the wire and threads follow the ink colour; admins get room under the garland */
 .ny-garland path { stroke: rgba(var(--ink-rgb), 0.55); }
